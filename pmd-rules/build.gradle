@@ -7,26 +7,6 @@ plugins {
 
 description = 'Custom PMD 7 rules, published as a ruleset any project can put on its pmd configuration'
 
-publishing {
-    publications {
-        relocation(MavenPublication) {
-            groupId = 'io.github.joke.pmd'
-            artifactId = 'rules'
-            pom {
-                name = 'rules'
-                description = project.description
-                distributionManagement {
-                    relocation {
-                        groupId = 'io.github.joke.lint'
-                        artifactId = 'pmd-rules'
-                        message = 'groupId and artifactId changed: this project now publishes PMD and CodeNarc rules as separate artifacts under io.github.joke.lint.'
-                    }
-                }
-            }
-        }
-    }
-}
-
 dependencies {
     annotationProcessor platform(project(':dependencies'))
     annotationProcessor 'io.github.joke.jspecify:processor'

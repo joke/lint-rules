@@ -234,11 +234,9 @@ Both `pmd-rules` and `codenarc-rules` SHALL be published to Maven Central via th
 signed, with sources and javadoc jars, at the coordinates `io.github.joke.lint:pmd-rules` and
 `io.github.joke.lint:codenarc-rules`.
 
-The retired coordinate `io.github.joke.pmd:rules` SHALL receive one final publication: a POM-only
-artifact carrying `<distributionManagement><relocation>` naming the new group and artifactId, so
-that a consumer who never reads a changelog is told by their build tool. That publication SHALL be
-removed in a follow-up change once it has been released, because retaining it would emit a fresh
-relocation POM at every subsequent version under a coordinate nobody is pinned to.
+The retired coordinate `io.github.joke.pmd:rules` received its final publication, a POM-only
+relocation to `io.github.joke.lint:pmd-rules`, at `1.0.0`. The build SHALL NOT publish anything
+further at that coordinate.
 
 Release publishing SHALL run only on a commit for which `release-please` created a release, and
 SHALL use `publishAggregationToCentralPortal`.
@@ -250,11 +248,9 @@ SHALL use `publishAggregationToCentralPortal`.
 - **AND** each carries a sources jar, a javadoc jar, license, developer and SCM metadata, and a
   signature
 
-#### Scenario: The retired coordinate forwards
-- **WHEN** the relocation publication is generated
-- **THEN** its coordinates are `io.github.joke.pmd:rules`
-- **AND** its POM declares a `relocation` naming `io.github.joke.lint:pmd-rules`
-- **AND** it carries no jar
+#### Scenario: Nothing further is published at the retired coordinate
+- **WHEN** the publications are configured
+- **THEN** none has the group `io.github.joke.pmd`
 
 #### Scenario: An ordinary push to main publishes no release
 - **WHEN** a commit is pushed to `main` and `release-please` does not cut a release
